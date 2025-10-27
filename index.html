@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmácia - Painel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="app-header">
+    <h1>Farmabala </h1>
+    <p class="slogan">A cura mais rápida do BR!</p>
+    <div class="base-url">
+      <label for="baseUrl">Base URL da API:</label>
+      <input id="baseUrl" type="text" value="http://localhost:8080" />
+      <button id="btnSalvarBase">Salvar</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs">
+      <button class="tab active" data-tab="categorias">Categorias</button>
+      <button class="tab" data-tab="produtos">Produtos</button>
+    </nav>
+
+    <!--  CATEGORIAS  -->
+    <section id="categorias" class="tab-panel active">
+      <div class="grid">
+        <div class="card">
+          <h2>Criar Categoria</h2>
+          <form id="formCriarCategoria">
+            <div class="form-row">
+              <label for="catTipo">Tipo</label>
+              <input id="catTipo" name="tipo" type="text" placeholder="Ex.: Medicamentos" required />
+            </div>
+            <button type="submit">Criar</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Buscar por Tipo</h2>
+          <form id="formBuscarCategoriaTipo">
+            <div class="form-row">
+              <label for="catBuscaTipo">Tipo contém</label>
+              <input id="catBuscaTipo" type="text" placeholder="Ex.: medi" />
+            </div>
+            <button type="submit">Buscar</button>
+            <button type="button" id="btnCatListarTodas">Listar todas</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Atualizar Categoria</h2>
+          <form id="formAtualizarCategoria">
+            <div class="form-row">
+              <label for="catIdUpd">ID</label>
+              <input id="catIdUpd" type="number" min="1" placeholder="ID existente" required />
+            </div>
+            <div class="form-row">
+              <label for="catTipoUpd">Novo tipo</label>
+              <input id="catTipoUpd" type="text" placeholder="Ex.: Perfumaria" required />
+            </div>
+            <button type="submit">Atualizar</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Excluir Categoria</h2>
+          <form id="formExcluirCategoria">
+            <div class="form-row">
+              <label for="catIdDel">ID</label>
+              <input id="catIdDel" type="number" min="1" placeholder="ID existente" required />
+            </div>
+            <button type="submit" class="danger">Excluir</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="list-header">
+          <h2>Lista de Categorias</h2>
+          <button id="btnCatRecarregar">Recarregar</button>
+        </div>
+        <table class="table" id="tblCategorias">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Tipo</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section id="produtos" class="tab-panel">
+      <div class="grid">
+        <div class="card">
+          <h2>Cadastrar Produto</h2>
+          <form id="formCriarProduto">
+            <div class="form-row"><label for="proNome">Nome</label><input id="proNome" type="text" required /></div>
+            <div class="form-row"><label for="proPreco">Preço</label><input id="proPreco" type="number" step="0.01"
+                min="0.01" required /></div>
+            <div class="form-row"><label for="proFoto">Foto (URL)</label><input id="proFoto" type="url" /></div>
+            <div class="form-row"><label for="proEstoque">Estoque</label><input id="proEstoque" type="number" step="1"
+                min="0" value="0" required /></div>
+            <div class="form-row"><label for="proCategoriaId">Categoria (ID)</label><input id="proCategoriaId"
+                type="number" min="1" required /></div>
+            <button type="submit">Cadastrar</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Buscar Produtos</h2>
+          <form id="formBuscarProdutos">
+            <div class="form-row inline">
+              <div>
+                <label for="proBuscaNome">Nome contém</label>
+                <input id="proBuscaNome" type="text" placeholder="Ex.: parac" />
+              </div>
+              <div>
+                <label for="proBuscaCatId">Categoria ID</label>
+                <input id="proBuscaCatId" type="number" min="1" placeholder="Ex.: 1" />
+              </div>
+            </div>
+            <div class="buttons-row">
+              <button type="submit">Buscar</button>
+              <button type="button" id="btnProListarTodos">Listar todos</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Atualizar Produto</h2>
+          <form id="formAtualizarProduto">
+            <div class="form-row"><label for="proIdUpd">ID</label><input id="proIdUpd" type="number" min="1" required />
+            </div>
+            <div class="form-row"><label for="proNomeUpd">Nome</label><input id="proNomeUpd" type="text" required />
+            </div>
+            <div class="form-row"><label for="proPrecoUpd">Preço</label><input id="proPrecoUpd" type="number"
+                step="0.01" min="0.01" required /></div>
+            <div class="form-row"><label for="proFotoUpd">Foto (URL)</label><input id="proFotoUpd" type="url" /></div>
+            <div class="form-row"><label for="proEstoqueUpd">Estoque</label><input id="proEstoqueUpd" type="number"
+                step="1" min="0" required /></div>
+            <div class="form-row"><label for="proCatIdUpd">Categoria ID</label><input id="proCatIdUpd" type="number"
+                min="1" required /></div>
+            <button type="submit">Atualizar</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Excluir Produto</h2>
+          <form id="formExcluirProduto">
+            <div class="form-row">
+              <label for="proIdDel">ID</label>
+              <input id="proIdDel" type="number" min="1" required />
+            </div>
+            <button type="submit" class="danger">Excluir</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="list-header">
+          <h2>Lista de Produtos</h2>
+          <button id="btnProRecarregar">Recarregar</button>
+        </div>
+        <table class="table" id="tblProdutos">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome</th>
+              <th>Preço</th>
+              <th>Estoque</th>
+              <th>Categoria</th>
+              <th>Foto</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>Desenvolvido por
+      <a href="https://lemesdemorais.github.io/Front-end-Rafaela/" target="_blank" rel="noopener noreferrer">
+        Rafaela Lemes
+      </a>
+    </span>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    //  Helpers
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => document.querySelectorAll(sel);
+
+    function showToast(msg, type = 'success') {
+      const toast = $('#toast');
+      toast.textContent = msg;
+      toast.className = 'toast ' + type + ' show';
+      setTimeout(() => toast.className = 'toast', 2500);
+    }
+
+    function getBase() {
+      return (localStorage.getItem('farmacia_base') || $('#baseUrl').value).replace(/\/+$/, '');
+    }
+
+    function setBase(val) {
+      localStorage.setItem('farmacia_base', val);
+      $('#baseUrl').value = val;
+    }
+
+    function money(v) {
+      try {
+        return Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      } catch { return v; }
+    }
+
+    function imgCell(url) {
+      if (!url) return '';
+      return '<a href="' + url + '" target="_blank">ver</a>';
+    }
+
+    // Tabs
+    $$('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $$('.tab').forEach(b => b.classList.remove('active'));
+        $$('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        $('#' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Base URL 
+    $('#btnSalvarBase').addEventListener('click', () => {
+      const val = $('#baseUrl').value.trim();
+      if (!val) return;
+      setBase(val);
+      showToast('Base URL salva: ' + val);
+    });
+    // init
+    (function initBase() {
+      const saved = localStorage.getItem('farmacia_base');
+      if (saved) $('#baseUrl').value = saved;
+    })();
+
+    //Categorias API
+    async function catListarTodas() {
+      const res = await fetch(getBase() + '/categorias');
+      if (!res.ok && res.status !== 204) throw new Error('Falha ao listar categorias');
+      const data = res.status === 204 ? [] : await res.json();
+      const tbody = $('#tblCategorias tbody');
+      tbody.innerHTML = '';
+      for (const c of data) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${c.id}</td>
+          <td>${c.tipo}</td>
+          <td>
+            <button class="small" data-id="${c.id}" data-tipo="${c.tipo}" onclick="catPreencherForm(this)">Editar</button>
+            <button class="small danger" onclick="catExcluir(${c.id})">Excluir</button>
+          </td>`;
+        tbody.appendChild(tr);
+      }
+    }
+
+    function catPreencherForm(btn) {
+      $('#catIdUpd').value = btn.dataset.id;
+      $('#catTipoUpd').value = btn.dataset.tipo;
+      $('#catIdDel').value = btn.dataset.id;
+      showToast('Categoria carregada para edição');
+    }
+
+    async function catCriar(e) {
+      e.preventDefault();
+      const tipo = $('#catTipo').value.trim();
+      const res = await fetch(getBase() + '/categorias', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tipo })
+      });
+      if (!res.ok) throw new Error('Erro ao criar categoria');
+      $('#catTipo').value = '';
+      await catListarTodas();
+      showToast('Categoria criada!');
+    }
+
+    async function catAtualizar(e) {
+      e.preventDefault();
+      const id = $('#catIdUpd').value;
+      const tipo = $('#catTipoUpd').value.trim();
+      const res = await fetch(getBase() + '/categorias/' + id, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tipo })
+      });
+      if (!res.ok) throw new Error('Erro ao atualizar categoria');
+      await catListarTodas();
+      showToast('Categoria atualizada!');
+    }
+
+    async function catExcluir(id) {
+      if (!confirm('Excluir categoria ' + id + '?')) return;
+      const res = await fetch(getBase() + '/categorias/' + id, { method: 'DELETE' });
+      if (res.status !== 204) { showToast('Não foi possível excluir', 'error'); return; }
+      await catListarTodas();
+      showToast('Categoria excluída');
+    }
+
+    async function catBuscarTipo(e) {
+      e.preventDefault();
+      const termo = $('#catBuscaTipo').value.trim();
+      if (!termo) return catListarTodas();
+      const res = await fetch(getBase() + '/categorias/tipo/' + encodeURIComponent(termo));
+      const data = res.status === 204 ? [] : await res.json();
+      const tbody = $('#tblCategorias tbody');
+      tbody.innerHTML = '';
+      data.forEach(c => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${c.id}</td><td>${c.tipo}</td>
+          <td>
+            <button class="small" data-id="${c.id}" data-tipo="${c.tipo}" onclick="catPreencherForm(this)">Editar</button>
+            <button class="small danger" onclick="catExcluir(${c.id})">Excluir</button>
+          </td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+
+    $('#formCriarCategoria').addEventListener('submit', catCriar);
+    $('#formAtualizarCategoria').addEventListener('submit', catAtualizar);
+    $('#formExcluirCategoria').addEventListener('submit', (e) => { e.preventDefault(); catExcluir($('#catIdDel').value); });
+    $('#formBuscarCategoriaTipo').addEventListener('submit', catBuscarTipo);
+    $('#btnCatListarTodas').addEventListener('click', catListarTodas);
+    $('#btnCatRecarregar').addEventListener('click', catListarTodas);
+
+    // Produtos API 
+    async function proListarTodos() {
+      const res = await fetch(getBase() + '/produtos');
+      const data = res.status === 204 ? [] : await res.json();
+      const tbody = $('#tblProdutos tbody');
+      tbody.innerHTML = '';
+      for (const p of data) {
+        const cat = p.categoria ? (p.categoria.tipo ? p.categoria.tipo + ' (#' + p.categoria.id + ')' : '#' + p.categoria.id) : '-';
+        const jsonEnc = encodeURIComponent(JSON.stringify(p));
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${p.id}</td>
+          <td>${p.nome}</td>
+          <td>${money(p.preco)}</td>
+          <td>${p.estoque}</td>
+          <td>${cat}</td>
+          <td>${imgCell(p.foto)}</td>
+          <td>
+            <button class="small" data-prod="${jsonEnc}" onclick="proPreencherFormDec(this)">Editar</button>
+            <button class="small danger" onclick="proExcluir(${p.id})">Excluir</button>
+          </td>`;
+        tbody.appendChild(tr);
+      }
+    }
+
+    function proPreencherFormDec(btn) {
+      const p = JSON.parse(decodeURIComponent(btn.dataset.prod));
+      $('#proIdUpd').value = p.id;
+      $('#proNomeUpd').value = p.nome || '';
+      $('#proPrecoUpd').value = p.preco || '';
+      $('#proFotoUpd').value = p.foto || '';
+      $('#proEstoqueUpd').value = p.estoque ?? 0;
+      $('#proCatIdUpd').value = p.categoria ? p.categoria.id : '';
+      $('#proIdDel').value = p.id;
+      showToast('Produto carregado para edição');
+    }
+
+    async function proCriar(e) {
+      e.preventDefault();
+      const payload = {
+        nome: $('#proNome').value.trim(),
+        preco: Number($('#proPreco').value),
+        foto: $('#proFoto').value.trim(),
+        estoque: Number($('#proEstoque').value),
+        categoria: { id: Number($('#proCategoriaId').value) }
+      };
+      const res = await fetch(getBase() + '/produtos', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        const txt = await res.text();
+        showToast('Erro ao cadastrar: ' + txt, 'error');
+        return;
+      }
+      e.target.reset();
+      await proListarTodos();
+      showToast('Produto cadastrado!');
+    }
+
+    async function proAtualizar(e) {
+      e.preventDefault();
+      const id = $('#proIdUpd').value;
+      const payload = {
+        nome: $('#proNomeUpd').value.trim(),
+        preco: Number($('#proPrecoUpd').value),
+        foto: $('#proFotoUpd').value.trim(),
+        estoque: Number($('#proEstoqueUpd').value),
+        categoria: { id: Number($('#proCatIdUpd').value) }
+      };
+      const res = await fetch(getBase() + '/produtos/' + id, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        const txt = await res.text();
+        showToast('Erro ao atualizar: ' + txt, 'error');
+        return;
+      }
+      await proListarTodos();
+      showToast('Produto atualizado!');
+    }
+
+    async function proExcluir(id) {
+      if (!confirm('Excluir produto ' + id + '?')) return;
+      const res = await fetch(getBase() + '/produtos/' + id, { method: 'DELETE' });
+      if (res.status !== 204) { showToast('Não foi possível excluir', 'error'); return; }
+      await proListarTodos();
+      showToast('Produto excluído');
+    }
+
+    async function proBuscar(e) {
+      e.preventDefault();
+      const nome = $('#proBuscaNome').value.trim();
+      const catId = $('#proBuscaCatId').value.trim();
+
+      if (nome) {
+        const res = await fetch(getBase() + '/produtos/nome/' + encodeURIComponent(nome));
+        const data = res.status === 204 ? [] : await res.json();
+        renderProdutos(data);
+        return;
+      }
+      if (catId) {
+        const res = await fetch(getBase() + '/produtos/categoria/' + catId);
+        const data = res.status === 204 ? [] : await res.json();
+        renderProdutos(data);
+        return;
+      }
+      await proListarTodos();
+    }
+
+    function renderProdutos(data) {
+      const tbody = $('#tblProdutos tbody');
+      tbody.innerHTML = '';
+      for (const p of data) {
+        const cat = p.categoria ? (p.categoria.tipo ? p.categoria.tipo + ' (#' + p.categoria.id + ')' : '#' + p.categoria.id) : '-';
+        const jsonEnc = encodeURIComponent(JSON.stringify(p));
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${p.id}</td>
+          <td>${p.nome}</td>
+          <td>${money(p.preco)}</td>
+          <td>${p.estoque}</td>
+          <td>${cat}</td>
+          <td>${imgCell(p.foto)}</td>
+          <td>
+            <button class="small" data-prod="${jsonEnc}" onclick="proPreencherFormDec(this)">Editar</button>
+            <button class="small danger" onclick="proExcluir(${p.id})">Excluir</button>
+          </td>`;
+        tbody.appendChild(tr);
+      }
+    }
+
+
+    $('#formCriarProduto').addEventListener('submit', proCriar);
+    $('#formAtualizarProduto').addEventListener('submit', proAtualizar);
+    $('#formExcluirProduto').addEventListener('submit', (e) => { e.preventDefault(); proExcluir($('#proIdDel').value); });
+    $('#btnProListarTodos').addEventListener('click', proListarTodos);
+    $('#btnProRecarregar').addEventListener('click', proListarTodos);
+    $('#formBuscarProdutos').addEventListener('submit', proBuscar);
+
+    // Init
+    catListarTodas().catch(err => console.error(err));
+    proListarTodos().catch(err => console.error(err));
+  </script>
+</body>
+
+</html>
