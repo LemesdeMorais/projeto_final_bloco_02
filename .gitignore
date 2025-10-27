@@ -1,0 +1,23 @@
+cat > .gitignore << 'EOF'
+# STS / Eclipse
+.project
+.classpath
+.settings/
+.springBeans
+.sts4-cache
+
+# Maven / Gradle
+target/
+build/
+out/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# SO / diversos
+.DS_Store
+Thumbs.db
+*.log
+EOF
