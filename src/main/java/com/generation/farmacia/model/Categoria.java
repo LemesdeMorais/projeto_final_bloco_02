@@ -1,14 +1,21 @@
 package com.generation.farmacia.model;
 
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+@JsonIgnoreProperties({ "produtos", "hibernateLazyInitializer", "handler" })
 @Entity
 @Table(name = "tb_categorias")
 public class Categoria {
@@ -21,6 +28,10 @@ public class Categoria {
 	@Size(min = 3, max = 100, message = "O tipo deve ter entre 3 e 100 caracteres")
 	@Column(nullable = false, length = 100)
 	private String tipo;
+	
+	@OneToMany(mappedBy = "categoria", cascade = CascadeType.ALL)
+	@JsonIgnoreProperties("categoria")
+	private List<Produto> produtos;
 
 	public Long getId() {
 		return id;
